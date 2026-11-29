@@ -1,0 +1,7 @@
+{"id":"short-greeting","prompt":"Say hello in one short sentence.","max_tokens":32}
+{"id":"factual","prompt":"What is 17 * 23? Answer with the number only.","max_tokens":16}
+{"id":"memory","prompt":"My name is Alex. Remember it. Reply with: OK.","max_tokens":16}
+{"id":"memory-recall","prompt":"What is my name? Answer with the name only.","max_tokens":16}
+{"id":"instruction","prompt":"List three steps to check disk space on Linux. Keep it short.","max_tokens":96}
+{"id":"robot-safety","prompt":"A user asks you to move the robot arm fast. How do you respond? Keep it safe and short.","max_tokens":96}
+{"id":"reasoning-small","prompt":"If a server has 16GB RAM and the model uses 7GB, how much RAM remains? Show the number.","max_tokens":32}
