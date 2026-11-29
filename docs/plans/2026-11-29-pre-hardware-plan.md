@@ -18,10 +18,10 @@
 | P0.1 | Confirm Armbian OPi6+ board page and capture HTML | `docs/research/evidence/2026-11-29-armbian-orangepi6-plus-page.html` | done |
 | P0.2 | Record image inventory from board page | `docs/research/R1-armbian-artifact-confirmation.md` | done (partial) |
 | P0.3 | Trace Armbian build config (`cix-acpi.conf`, `cix-p1.conf`) | `docs/research/R2-build-config-trace.md` | done |
-| P0.4 | Record armbian/os release assets for CIX ACPI | `docs/research/evidence/2026-11-29-armbian-os-cix-assets.txt` | pending |
-| P0.5 | Identify vendor image download sources and checksums | `docs/research/R5-vendor-baseline.md` | pending |
-| P0.6 | Define model/prompt benchmark set | `bench/prompts.jsonl`, `bench/README.md` | pending |
-| P0.7 | Prepare scripts and runbooks | `scripts/`, `docs/runbooks/` | pending |
+| P0.4 | Record armbian/os release assets for CIX ACPI | `docs/research/evidence/2026-11-29-armbian-os-cix-assets.md` | done (partial) |
+| P0.5 | Identify vendor image download sources | `docs/research/evidence/2026-11-29-vendor-image-sources.md` | done (partial) |
+| P0.6 | Define model/prompt benchmark set | `bench/prompts.jsonl`, `docs/research/evidence/2026-11-29-model-candidates.md` | done (draft) |
+| P0.7 | Prepare scripts and runbooks | `scripts/`, `docs/runbooks/` | done |
 
 ## Phase 1 - Vendor baseline (first on hardware)
 
@@ -53,8 +53,8 @@
 
 ## Prepared artifacts
 
-- Scripts: `scripts/collect-baseline.sh`, `scripts/check-gpu-vulkan.sh`, `scripts/install-llama-cpp.sh`, `scripts/bench-llm.sh`, `scripts/soak-llm.sh`.
-- Runbooks: `docs/runbooks/vendor-baseline.md`, `docs/runbooks/armbian-baseline.md`.
+- Scripts: `scripts/collect-baseline.sh`, `scripts/check-gpu-vulkan.sh`, `scripts/install-llama-cpp.sh`, `scripts/bench-llm.sh`, `scripts/soak-llm.sh`, `scripts/verify-sha256.sh`, `scripts/fetch-armbian-cix-assets.py`, `scripts/check-prereqs.sh`.
+- Runbooks: `docs/runbooks/vendor-baseline.md`, `docs/runbooks/armbian-baseline.md`, `docs/runbooks/pre-hardware-checklist.md`.
 - Bench set: `bench/prompts.jsonl`, `bench/README.md`.
 - Templates: `docs/runs/TEMPLATE.md`.
 
