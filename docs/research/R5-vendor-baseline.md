@@ -1,0 +1,29 @@
+# R5 - Vendor Debian/Ubuntu baseline
+
+- Date: 2026-11-29
+- Status: planned
+- Uncertainty: U6, U7
+
+## Question
+
+What performance and stability does the vendor Orange Pi Debian/Ubuntu image provide for local LLM use?
+
+## Why first
+
+Vendor image is the lowest-risk path for GPU userspace and vendor kernel support.
+
+## Test steps
+
+1. Install vendor image recommended for OPi6+ 16GB.
+2. Record image version, kernel, GPU/Vulkan packages.
+3. Build/install llama.cpp as upstream/vendor docs suggest.
+4. Run CPU and Vulkan benchmarks with same model/prompt set.
+5. Record tok/s, TTFT, RSS, thermals, power notes.
+
+## Output
+
+- `docs/runs/YYYY-MM-DD-vendor-llm.md`
+
+## Exit criteria
+
+- Baseline metrics captured for comparison with Armbian.
