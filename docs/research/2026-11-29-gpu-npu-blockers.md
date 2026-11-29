@@ -49,9 +49,9 @@
 
 ### True blockers
 
-1. **No LLM runtime path.** No confirmed llama.cpp/ggml backend for CIX P1 AIPU that runs target models.
+1. **No LLM runtime path.** No confirmed llama.cpp/ggml backend runs target GGUF models on CIX P1 AIPU.
 2. **Driver stability risk.** Armbian `cix-p1.conf` sets `MODULES_BLACKLIST="armchina_npu aipu" # NPU driver crashes on boot, blacklist for now`.
-3. **Model/toolchain gap.** NPU inference usually needs model conversion, SDK, and supported operators. GGUF is not a drop-in path.
+3. **Model/toolchain gap.** NPU inference needs model conversion, SDK, and operator support. GGUF is not a drop-in path.
 
 ### Not true blockers
 
@@ -70,6 +70,10 @@
 2. In a test image only, remove blacklist and test module load. Capture full `dmesg` and reboot behavior.
 3. Evaluate only if a real inference runtime exists for CIX AIPU and target model format.
 4. Do not block robot LLM decision on NPU.
+
+## Detailed report
+
+- NPU/llama.cpp path and issues: `docs/research/2026-11-29-npu-llama-path.md`
 
 ## Decision rule
 
