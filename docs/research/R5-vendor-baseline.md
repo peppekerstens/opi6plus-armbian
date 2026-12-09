@@ -21,8 +21,8 @@ Vendor image is the lowest-risk path for GPU userspace and vendor kernel support
 - [x] Benchmark scripts: `scripts/bench-llm.sh`, `scripts/run-prompts.py`
 - [x] Prompt set: `bench/prompts.jsonl`
 - [x] Image source note: `docs/research/evidence/2026-11-29-vendor-image-sources.md`
-- [ ] Exact vendor image file, URL, checksum, release notes recorded
-- [ ] Exact model file selected and checksum recorded
+- [x] Exact vendor image file, URL, checksum, release notes recorded
+- [x] Exact model file selected and checksum recorded
 
 ## Hardware steps
 

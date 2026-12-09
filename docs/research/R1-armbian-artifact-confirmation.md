@@ -1,46 +1,89 @@
 # R1 - Armbian artifact confirmation
 
-- Date: 2026-11-29
-- Status: in progress
-- Uncertainty: U1, U2
+- Date: 2026-11-29 (updated 2026-12-09)
+- Status: done for artifact selection. Hardware boot confirmation is still open in R3.
+- Uncertainty: U1 (resolved), U2 (resolved)
 
 ## Question
 
 Does Armbian publish an official Orange Pi 6 Plus image, and where is its build config?
 
-## Confirmed (2026-11-29)
+## Answer
 
-- Armbian board page fetched with IPv4 and saved as evidence:
-  - URL: https://www.armbian.com/boards/orangepi6-plus
-  - Evidence: `docs/research/evidence/2026-11-29-armbian-orangepi6-plus-page.html`
-  - Page title/description: "Orangepi 6 Plus | Armbian", "Community support, 8 images available including Forky, Resolute, Trixie."
-- Image names visible in page payload:
+Yes. Armbian publishes Orange Pi 6 Plus images through the generic `Cix-acpi` board target. The board family is `cix-p1`. Select the Debian Trixie minimal current image for the first test.
 
-| Image | Branch | Kernel | Type |
-|---|---|---:|---|
-| `Armbian_26.11.3_Cix-acpi_trixie_current_6.18.65_minimal.img.xz` | current | 6.18.65 | minimal |
-| `Armbian_26.11.3_Cix-acpi_resolute_current_6.18.65_minimal.img.xz` | current | 6.18.65 | minimal |
-| `Armbian_26.11.3_Cix-acpi_resolute_current_6.18.65_gnome_desktop.img.xz` | current | 6.18.65 | desktop gnome |
-| `Armbian_26.11.3_Cix-acpi_resolute_current_6.18.65_kde-plasma_desktop.img.xz` | current | 6.18.65 | desktop kde |
-| `Armbian_26.11.3_Cix-acpi_forky_edge_7.3.6_hyprland-crypt_desktop.img.xz` | edge | 7.3.6 | desktop hyprland |
-| `Armbian_26.11.2_Cix-acpi_trixie_current_6.18.64-homeassistant.img.xz` | current | 6.18.64 | homeassistant |
-| `Armbian_26.11.0-trunk.149_Cix-acpi_trixie_current_6.18.65_minimal.img.xz` | current | 6.18.65 | minimal trunk |
-| `Armbian_26.11.0-trunk.149_Cix-acpi_resolute_current_6.18.65_minimal.img.xz` | current | 6.18.65 | minimal trunk |
+## Selected image (2026-12-09)
 
-## Important observation
+| Field | Value |
+|---|---|
+| File name | `Armbian_26.11.3_Cix-acpi_trixie_current_6.18.65_minimal.img.xz` |
+| Release | 26.11.3 |
+| Branch | current |
+| Kernel | 6.18.65 |
+| Distribution | Debian Trixie, minimal |
+| Download URL | https://dl.armbian.com/cix-acpi/archive/Armbian_26.11.3_Cix-acpi_trixie_current_6.18.65_minimal.img.xz |
+| SHA256 URL | https://dl.armbian.com/cix-acpi/archive/Armbian_26.11.3_Cix-acpi_trixie_current_6.18.65_minimal.img.xz.sha |
+| Signature URL | https://dl.armbian.com/cix-acpi/archive/Armbian_26.11.3_Cix-acpi_trixie_current_6.18.65_minimal.img.xz.asc |
+| SHA256 | `89285435f423991060e19441619cc41d2a0e0c1ff6593e14c064ca54abea7e2a` |
+| Compressed size | 436,410,228 bytes (416.2 MiB) |
+| Uncompressed size | about 2,796 MiB (2.73 GiB), per `xz -l` |
+| Checksum state | Verified OK on 2026-12-09 |
 
-- Image names use `Cix-acpi`, not `orangepi6-plus`.
-- `armbian/build` has `config/boards/cix-acpi.conf` (BOARD_NAME "Cix-ACPI", BOARDFAMILY `cix-p1`, maintainer `HeyMeco`).
-- There is no `orangepi-6-plus.conf` board file on `main`. OPi6+ appears to be served by the generic CIX ACPI board target.
+The `.sha` file served from `dl.armbian.com` returns the same hash. The `.asc` file is an OpenPGP signature for the image. The mirror redirected to `https://fi.mirror.armbian.de/dl/cix-acpi/archive/` during the size check.
 
-## Still missing
+Stable pointer files also exist under `https://dl.armbian.com/orangepi6-plus/`:
 
-- Direct download URLs, SHA256 files, and signature/checksum verification.
-- Board page status details (support level, known issues, maintainer notes) beyond metadata.
-- Confirmation from Armbian download API/mirror index.
+- `Trixie_current_minimal` (image)
+- `Trixie_current_minimal.sha`
+- `Trixie_current_minimal.asc`
+- `Trixie_current_minimal.torrent`
+
+The pointer `.sha` file returns the same hash and the same file name. The folder `https://dl.armbian.com/orangepi6-plus/` returns HTTP 404 when requested without a file name.
+
+## Board page facts (2026-12-09)
+
+- URL: https://www.armbian.com/orangepi-6-plus/
+- Title: "Orangepi 6 Plus | Armbian"
+- Description: "Community support, 6 images available including Forky, Resolute, Trixie."
+- Support level: Community support. No vendor or platinum support tier.
+- Maintainer: Mecid (GitHub `HeyMeco`).
+- Board family: `cix-p1`. Board target: `cix-acpi`.
+- Latest stable on the page: 26.11.3, kernel 6.18.65.
+- Older stable on the page: 26.11.2, kernel 6.18.64 (Home Assistant image).
+
+The HTML capture at `docs/research/evidence/2026-11-29-armbian-orangepi6-plus-page.html` listed 8 image names. The live page on 2026-12-09 lists 6 images. The trunk images left the page. Treat the capture as historical and the live page as current.
+
+## Image inventory reconciliation
+
+Two artifact channels exist:
+
+1. `dl.armbian.com` archive (current stable). This is the current board-page path. The file names use `Cix-acpi` and live under `cix-acpi/archive/`. The board page also uses `orangepi6-plus/<pointer>` for the latest image.
+2. `github.com/armbian/os` releases (older pre-release channel). The capture on 2026-11-29 found `26.8.0-trunk.*` images for `Cix-acpi` with kernel 6.18.38 and `forky`/`resolute` releases. These are older than 26.11.3 and are not the selected image.
+
+Reconciliation: both channels serve the same board family and the same `Cix-acpi` naming. The version moved from `26.8.0-trunk` on GitHub to `26.11.3` stable on `dl.armbian.com`. No conflict in board identity. See `docs/research/evidence/2026-11-29-armbian-os-cix-assets.md` for both sets with labels.
+
+## Board config facts
+
+- `config/boards/cix-acpi.conf` exists on `main`:
+  - `BOARD_NAME="Cix-ACPI"`
+  - `BOARD_VENDOR="cixtech"`
+  - `BOARDFAMILY="cix-p1"`
+  - `KERNEL_TARGET="current,edge"`
+  - `KERNEL_TEST_TARGET="current"`
+  - `FULL_DESKTOP="yes"`
+  - `BOARD_MAINTAINER="HeyMeco"`
+  - `INTRODUCED="2025"`
+- There is no dedicated `orangepi-6-plus.conf` board file. A scan of 459 board files found only `cix-acpi.conf` for this target.
+- Build trace is in `docs/research/R2-build-config-trace.md`.
+
+## Remaining gaps
+
+- Hardware boot is not confirmed. That belongs to R3.
+- GPU, Vulkan, and LLM behavior are not confirmed. That belongs to R4.
+- The OpenPGP signature is saved by URL but not verified against the Armbian keyring in this repo.
 
 ## Next steps
 
-1. Extract full image asset links/checksums from Armbian download API or release assets.
-2. Save URLs/checksums in `docs/research/evidence/2026-11-29-armbian-os-cix-assets.txt`.
-3. Confirm whether CIX-ACPI image is the intended OPi6+ path in Armbian docs/forum.
+1. On hardware arrival, verify the saved SHA256 and the OpenPGP signature before flash.
+2. Flash the selected image and record boot output in R3.
+3. Record the exact boot firmware version and the ACPI table dump.

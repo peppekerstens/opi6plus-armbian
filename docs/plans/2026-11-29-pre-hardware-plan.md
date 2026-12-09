@@ -1,6 +1,6 @@
 # Pre-hardware plan (AI-guided, human-readable)
 
-- Date: 2026-11-29
+- Date: 2026-11-29 (updated 2026-12-09)
 - Goal: prepare everything possible before Orange Pi 6 Plus hardware arrives.
 - Audience: human operator + AI assistant.
 
@@ -16,11 +16,11 @@
 | ID | Task | Output | Status |
 |---|---|---|---|
 | P0.1 | Confirm Armbian OPi6+ board page and capture HTML | `docs/research/evidence/2026-11-29-armbian-orangepi6-plus-page.html` | done |
-| P0.2 | Record image inventory from board page | `docs/research/R1-armbian-artifact-confirmation.md` | done (partial) |
+| P0.2 | Record image inventory from board page | `docs/research/R1-armbian-artifact-confirmation.md` | done |
 | P0.3 | Trace Armbian build config (`cix-acpi.conf`, `cix-p1.conf`) | `docs/research/R2-build-config-trace.md` | done |
-| P0.4 | Record armbian/os release assets for CIX ACPI | `docs/research/evidence/2026-11-29-armbian-os-cix-assets.md` | done (partial) |
-| P0.5 | Identify vendor image download sources | `docs/research/evidence/2026-11-29-vendor-image-sources.md` | done (partial) |
-| P0.6 | Define model/prompt benchmark set | `bench/prompts.jsonl`, `docs/research/evidence/2026-11-29-model-candidates.md` | done (draft) |
+| P0.4 | Record Armbian image assets and checksums | `docs/research/evidence/2026-11-29-armbian-os-cix-assets.md` | done |
+| P0.5 | Identify vendor image download sources | `docs/research/evidence/2026-11-29-vendor-image-sources.md` | done |
+| P0.6 | Define model/prompt benchmark set | `bench/prompts.jsonl`, `docs/research/evidence/2026-11-29-model-candidates.md` | done |
 | P0.7 | Prepare scripts and runbooks | `scripts/`, `docs/runbooks/` | done |
 
 ## Phase 1 - Vendor baseline (first on hardware)
