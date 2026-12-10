@@ -1,27 +1,27 @@
 # Vendor vs Armbian comparison
 
-- Date: 2026-12-09 (Armbian column updated)
-- Status: Armbian measured. Vendor column pending.
+- Date: 2026-12-10 (Armbian column updated with Test 5)
+- Status: Armbian measured. Vendor column cancelled by owner (stay on Armbian, minimize vendor lock-in). Rerun vendor only if the Armbian path fails.
 
 ## Test matrix
 
 | Check | Vendor Debian/Ubuntu | Armbian CIX ACPI | Notes |
 |---|---|---|---|
-| Image/version | pending | Armbian 26.11.7 trixie, `Armbian_26.11.3_Cix-acpi_trixie_current_6.18.65_minimal` | Armbian column from 2026-12-09 run |
-| Kernel | pending | `6.18.67-current-cix-p1` (aarch64) | |
-| Boot reliable | pending | pass (SSH reachable) | |
-| Ethernet | pending | partial (`enp97s0`, `enp49s0`, both `NO-CARRIER`; WiFi used) | |
-| NVMe/USB | pending | pass (`nvme0n1` 476.9G, root on `nvme0n1p2`; USB enumerated) | |
-| GPU device present | pending | pass (`Mali-G720 MC10`, `panthor`, `renderD128`) | |
-| Vulkan works | pending | probe pass, runtime fail (`panvk` `DeviceLostError`) | Not conformant, "testing use only" |
-| llama.cpp CPU build | pending | pass (v1.1.1, `1579b02`) | Vulkan build also compiles |
-| llama.cpp Vulkan build | pending | fail at runtime | `-ngl 99 -p 512` aborts |
-| Prompt tok/s (pp512) | pending | Qwen2.5-1.5B Q4_K_M: 123.51 (A720-only, representative). Qwen3-0.6B Q4_K_M: 185.95 (A720-only, representative). | CPU, `taskset -c 0,1,6-11 -t 8`. Initial no-taskset gave 123.55/186.11 (non-representative). |
-| Generation tok/s (tg128) | pending | Qwen2.5-1.5B Q4_K_M: 36.72 (A720-only). Qwen3-0.6B Q4_K_M: 82.10 (A720-only). | CPU, A720-only recommended. |
-| TTFT | pending | 0.16-1.52 s (Qwen2.5-1.5B), 0.09-0.55 s (Qwen3-0.6B) | 5 short prompts, server eval, initial run |
-| Peak RSS | pending | not recorded | |
-| Peak temp | pending | about 52 C (TZTR) during initial bench; 58 C max in dual-host short test | No throttle observed in short tests |
-| OOM/crash | pending | Vulkan `DeviceLost` crash; CPU path stable | |
+| Image/version | cancelled | Armbian 26.11.7 trixie, `Armbian_26.11.3_Cix-acpi_trixie_current_6.18.65_minimal` | Armbian column from 2026-12-09 run |
+| Kernel | cancelled | `6.18.67-current-cix-p1` (aarch64) | |
+| Boot reliable | cancelled | pass (SSH reachable) | |
+| Ethernet | cancelled | partial (`enp97s0`, `enp49s0`, both `NO-CARRIER`; WiFi used) | |
+| NVMe/USB | cancelled | pass (`nvme0n1` 476.9G, root on `nvme0n1p2`; USB enumerated) | |
+| GPU device present | cancelled | pass (`Mali-G720 MC10`, `panthor`, `renderD128`) | |
+| Vulkan works | cancelled | probe pass, runtime fail (`panvk` `DeviceLostError`) | Not conformant, "testing use only" |
+| llama.cpp CPU build | cancelled | pass (v1.1.1, `1579b02`) | Vulkan build also compiles |
+| llama.cpp Vulkan build | cancelled | fail at runtime | `-ngl 99 -p 512` aborts |
+| Prompt tok/s (pp512) | cancelled | Qwen2.5-1.5B Q4_K_M: 123.51 (A720-only, representative). Qwen3-0.6B Q4_K_M: 185.95, Qwen3-4B-Instruct-2507 Q4_K_M: 43.65 (A720-only, representative). | CPU, `taskset -c 0,1,6-11 -t 8`. Initial no-taskset gave 123.55/186.11 (non-representative). |
+| Generation tok/s (tg128) | cancelled | Qwen2.5-1.5B Q4_K_M: 36.72 (A720-only). Qwen3-0.6B Q4_K_M: 82.10, Qwen3-4B Q4_K_M: 15.09 (A720-only). | CPU, A720-only recommended. |
+| TTFT | cancelled | 0.16-1.52 s (Qwen2.5-1.5B), 0.09-0.55 s (Qwen3-0.6B) | Qwen3-4B (CPU-only build, A720): 0.33-2.72 s for 5 short prompts (2026-12-10). Small models Dec-09: 0.09-1.52 s. Vulkan-build 4B runs (26-138 s) were invalid. |
+| Peak RSS | cancelled | Qwen3-4B Q4_K_M: 5.14 GB (llama-bench peak) | Board has 15 GiB RAM. |
+| Peak temp | cancelled | about 52 C (TZTR) during initial bench; 58 C dual-host test; 64 C during the 10+5 min Qwen3-4B soak | No throttling in any test |
+| OOM/crash | cancelled | Vulkan `DeviceLost` crash can hang `panthor` (reboot needed); CPU path stable over soak | |
 
 ## Armbian CPU core-set result (representative)
 
@@ -59,6 +59,6 @@ Model: Qwen3-0.6B Q4_K_M, CPU only, split sets (A720 `0,1,6-11`, A520 `2-5`).
 
 ## Decision rule
 
-- Prefer vendor image if it is the only stable LLM path.
+- Owner decision 2026-12-09: stay on Armbian. Vendor baseline cancelled. Slower or less supported is acceptable to avoid vendor lock-in.
 - Prefer Armbian if boot, GPU/Vulkan, and LLM metrics are stable and comparable.
 - Keep both paths documented.

@@ -23,7 +23,9 @@
 | P0.6 | Define model/prompt benchmark set | `bench/prompts.jsonl`, `docs/research/evidence/2026-11-29-model-candidates.md` | done |
 | P0.7 | Prepare scripts and runbooks | `scripts/`, `docs/runbooks/` | done |
 
-## Phase 1 - Vendor baseline (first on hardware)
+## Phase 1 - Vendor baseline (CANCELLED 2026-12-09)
+
+Owner decision: stay on Armbian, minimize vendor lock-in. Slower or less supported is acceptable. Do not run this phase unless the Armbian path fails.
 
 | ID | Task | Output |
 |---|---|---|
@@ -43,6 +45,8 @@
 | P2.3 | Run baseline/gpu/llm scripts | reports |
 | P2.4 | Compare with vendor in `docs/research/comparison.md` | comparison table |
 
+Status 2026-12-10: P2.1-P2.3 done (see `docs/runs/2026-12-09-armbian-baseline.md`, `docs/runs/2026-12-09-armbian-cpu-sets-dualhost.md`). P2.5 (Qwen3-4B verify + 10+5 min soak) done 2026-12-10. P2.4 partial: Armbian side filled, vendor side cancelled by owner.
+
 ## Phase 3 - Soak and decision
 
 | ID | Task | Output |
@@ -50,6 +54,16 @@
 | P3.1 | Run `scripts/soak-llm.sh` 30-60 min on best candidate | soak report |
 | P3.2 | Write decision in `docs/decisions/` | decision record |
 | P3.3 | Feed result to <proj:alpha> / <proj:alpha> | cross-repo link |
+
+Status 2026-12-10: P3.1 partially done (10+5 min soak on Qwen3-4B passed, stable 15.04-15.09 tg128, peak 64 C). A 30-60 min run is still open. P3.2 and P3.3 pending.
+
+## Current next steps (2026-12-10)
+
+1. Deploy the <proj:alpha> small-brain service on this board: CPU-only `llama-server`, Qwen3-4B-Instruct-2507 Q4_K_M, `taskset -c 0,1,6-11 -t 8`, port 8080.
+2. Run the 30-60 min soak (P3.1) with that exact service pattern, then write `docs/decisions/2026-12-XX-armbian-llm-host.md` (P3.2).
+3. Retest Vulkan only after a Mesa/panvk update. Track, do not fix (parity list below).
+4. Track the netplan `ssid=P"..."` quoting bug (netplan 1.1.2-7). The wpa drop-in masks it.
+5. Qwen3-4B answered `17*23` as `401` twice (CPU-only build, clean board). Watch how this behaves in <proj:alpha> prompts.
 
 ## Prepared artifacts
 

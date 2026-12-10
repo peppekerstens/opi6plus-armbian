@@ -1,7 +1,7 @@
 # Forward plan: Orange Pi 6 Plus Armbian evaluation
 
 - Date: 2026-11-29
-- Status: proposed
+- Status: superseded by results, 2026-12-10 pass. Armbian viable for CPU LLM. Vendor phase cancelled by owner. See `docs/status.md`.
 
 ## Goal
 
@@ -73,3 +73,9 @@ Determine whether Armbian is viable for Orange Pi 6 Plus, with special attention
 - Every uncertain item has a report with status, evidence, date, and confidence.
 - Vendor and Armbian LLM runs use the same model and prompt set.
 - Final recommendation states: use for LLM, use for non-LLM OS, or do not use yet.
+
+## Update 2026-12-10
+
+- Phase 1 done (R1, R2). Phase 2 cancelled (owner: stay on Armbian). Phase 3 done (R3 boot/baseline, R4 GPU/Vulkan, plus CPU-set and dual-host tests). Phase 4 in progress: 10+5 min soak passed. Open: 30-60 min soak on the production service pattern, then the decision record.
+- Gaps from above: boot report, artifact inventory, GPU matrix, LLM benchmarks, soak: all filled in `docs/runs/`. Only the vendor comparison remains open, cancelled by owner.
+- Verdict so far: Armbian is viable for CPU LLM use. Qwen3-4B Q4_K_M at `15.09 t/s` decode on A720 cores. Vulkan and NPU are blocked upstream and tracked as low-p parity items.

@@ -1,7 +1,7 @@
 # R1 - Armbian artifact confirmation
 
 - Date: 2026-11-29 (updated 2026-12-09)
-- Status: done for artifact selection. Hardware boot confirmation is still open in R3.
+- Status: done. Selected image booted and runs on hardware (see `docs/runs/2026-12-09-armbian-baseline.md`).
 - Uncertainty: U1 (resolved), U2 (resolved)
 
 ## Question

@@ -1,7 +1,7 @@
 # R4 - GPU, Vulkan, and LLM
 
 - Date: 2026-11-29
-- Status: planned
+- Status: done 2026-12-10. Vulkan probe passes, runtime fails (panvk DeviceLost, driver hangs). CPU-only build is the serving path. See run report Tests 2 and 5.
 - Uncertainty: U4, U7
 
 ## Question

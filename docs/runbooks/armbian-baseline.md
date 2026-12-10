@@ -42,7 +42,7 @@ Test the Armbian CIX ACPI image on Orange Pi 6 Plus and compare with the vendor 
    cmake --build build-cpu -j8
    ./build-cpu/bin/llama-bench -m /path/model.gguf -t 8
    ```
-   Warning: on a Vulkan-enabled build, `llama-server`/`llama-cli` run at 0.32 t/s on this board even with `-ngl 0` (GPU fence waits; main thread stuck in `drm_syncobj_array_wait_timeout`). `GGML_VK_DISABLE=1` does not prevent it. Always serve from the CPU-only build.
+   Warning: on a Vulkan-enabled build, `llama-server`/`llama-cli` can crawl on this board even with `-ngl 0` (GPU fence waits; main thread stuck in `drm_syncobj_array_wait_timeout`). Verified for Qwen3-4B at 0.32 t/s. Small models were unaffected on 2026-12-09, so do not trust a single-model test. `GGML_VK_DISABLE=1` does not prevent it. Always serve from the CPU-only build.
    If inference tools run far below `llama-bench -dev none` speed, check `ps -eo stat,comm | grep "^D"` for stuck `panthor` workers first.
    Use 8 threads on A720 cores for one host: `taskset -c 0,1,6-11 ... -t 8`. Do not use all 12 cores for one synchronized job (slower). For two hosts, split CPU sets (A720 `0,1,6-11`, A520 `2-5`). Record the failure and the CPU numbers. See `docs/runs/2026-12-09-armbian-baseline.md` and `docs/runs/2026-12-09-armbian-cpu-sets-dualhost.md`.
 7. Create report:

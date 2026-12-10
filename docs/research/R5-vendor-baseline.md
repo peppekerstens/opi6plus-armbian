@@ -1,7 +1,7 @@
 # R5 - Vendor Debian/Ubuntu baseline
 
 - Date: 2026-11-29
-- Status: planned, pre-hardware prep ready
+- Status: cancelled (2026-12-09). Owner decision: stay on Armbian to avoid vendor lock-in. Preparation remains archived. Run only if the Armbian path fails.
 - Uncertainty: U6, U7
 
 ## Question

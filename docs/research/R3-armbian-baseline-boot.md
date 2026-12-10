@@ -1,7 +1,7 @@
 # R3 - Armbian baseline boot
 
 - Date: 2026-11-29
-- Status: planned
+- Status: done 2026-12-09. See `docs/runs/2026-12-09-armbian-baseline.md`.
 - Uncertainty: U3
 
 ## Question

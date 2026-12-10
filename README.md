@@ -1,6 +1,6 @@
 # opi6plus-armbian
 
-Experiments and notes for running Armbian or Debian-based images on the Orange Pi 6 Plus (CIX P1 / CD8180 / Sky1).
+Experiments and notes for running Armbian on the Orange Pi 6 Plus (CIX P1 / CD8180 / Sky1).
 
 ## Scope
 
@@ -11,7 +11,12 @@ Experiments and notes for running Armbian or Debian-based images on the Orange P
 
 ## Status
 
-Initial research in progress. Armbian CIX P1 family support exists in `armbian/build`; Orange Pi 6 Plus image/feature status is not fully confirmed.
+Hardware verified on one Orange Pi 6 Plus (16 GB). Armbian (`cix-acpi`) boots and serves CPU LLMs:
+- Working path: llama.cpp CPU-only build, Qwen3-4B at `pp512 43.65` / `tg128 15.09` t/s on A720 cores. The 10+5 min soak is stable. Peak 64 C, no throttle.
+- Blocked: Vulkan runtime (panvk `DeviceLost`, driver hangs). NPU (blacklisted, no llama.cpp path). Both are low-priority tracking items (see below).
+- Vendor baseline: cancelled. The goal is Armbian with minimal vendor lock-in.
+
+Last documentation pass: 2026-12-10.
 
 Read first:
 - `docs/status.md`
@@ -24,6 +29,7 @@ Read first:
 - `docs/research/` - evidence reports and uncertain-item plans
 - `docs/plans/` - forward plans and decision gates
 - `docs/runs/` - hardware test runs from `TEMPLATE.md`
+- `docs/runbooks/` - step-by-step install and test procedures
 
 ## Non-goals
 

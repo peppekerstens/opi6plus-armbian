@@ -1,7 +1,7 @@
 # R2 - Build config trace
 
 - Date: 2026-11-29 (updated 2026-12-09)
-- Status: done for config and command trace. Hardware boot confirmation is still open in R3.
+- Status: done. Config and command trace confirmed by the running board (`cix-acpi`, kernel `6.18.67-current-cix-p1`).
 - Uncertainty: U2 (resolved)
 
 ## Question

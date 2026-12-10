@@ -130,10 +130,10 @@ The panvk failure is not only slow. It can hang the whole GPU driver.
 - `llama-bench -dev none` (CPU) kept correct speed during the hang. CPU inference does not open the render node.
 - Recovery: reboot. Killed processes do not clear the driver state.
 - Operational rules learned:
-  1. For CPU runs on the Vulkan build, always pass `-dev none` (or `GGML_VK_DISABLE=1`).
+  1. For CPU runs of `llama-bench` on the Vulkan build, always pass `-dev none`. `GGML_VK_DISABLE=1` does not help (verified 2026-12-10).
   2. Do not repeat `-ngl 99` Vulkan probes on a production board. Test on disposable media first.
   3. If inference tools run far below bench speed, check `ps -eo stat,comm | grep "^D"` for stuck `panthor` workers before debugging llama.cpp.
-- This also casts doubt on the 2026-12-10 morning Qwen3-4B server/completion numbers (0.07-0.32 t/s). Those ran before a visible crash that morning, likely on driver state already damaged by the 2026-12-09 evening Vulkan crash probes. A clean rerun of the Qwen3-4B sanity and soak after reboot is pending.
+- The 2026-12-10 morning Qwen3-4B server/completion slowness (0.07-0.32 t/s) persisted after a reboot. Root cause is the Vulkan-enabled build plus this model size, not only the damaged driver state. The driver hang is a separate failure (see above).
 
 ### CPU results (initial run, 8 threads, no taskset)
 
@@ -251,19 +251,29 @@ Soak (`llama-bench -p 256 -n 128 -r 1` loop):
 - Thermals (sampled every 5 s): peak 64 C (TZB1). A720 cores at max frequency whenever scheduled. No throttling. 800 MHz samples are the 2 s gaps between passes.
 
 Root cause of the server slowdown (the 47x gap):
-- A llama.cpp build **with Vulkan compiled in** runs `llama-server`/`llama-cli`/`llama-completion` at 0.32 t/s decode, even with `-ngl 0`. The main thread blocks in `drm_syncobj_array_wait_timeout` (GPU fence wait). `GGML_VK_DISABLE=1` does not prevent it on this build.
+- A llama.cpp build **with Vulkan compiled in** runs `llama-server`/`llama-cli`/`llama-completion` at 0.32 t/s decode for Qwen3-4B, even with `-ngl 0`. The main thread blocks in `drm_syncobj_array_wait_timeout` (GPU fence wait). `GGML_VK_DISABLE=1` does not prevent it on this build. The Dec-09 server runs for Qwen2.5-1.5B and Qwen3-0.6B were fast on the same build, so the effect is model/size dependent. Treat any Vulkan-enabled build as unsafe for serving.
 - A CPU-only build (`cmake -B build-cpu -DGGML_VULKAN=OFF`) fixes it: server prompt eval `44.01 t/s`, decode `15.10 t/s`, 2.7 s for a 35-token answer. Matches `llama-bench`.
 - Rule: serve from the CPU-only build. Do not use the Vulkan build for CPU serving.
 
-Sanity (5 short prompts, server): answers reasonable, but run through the slow Vulkan-build server. `17*23` answered `401` (wrong). Rerun on the CPU-only build pending.
+Sanity (5 short prompts, server): answers reasonable, but run through the slow Vulkan-build server. `17*23` answered `401` (wrong). Rerun result below.
 
 CPU-only server check: one prompt (35-token answer) in 2.7 s: prompt eval `44.01 t/s`, decode `15.10 t/s`. Matches `llama-bench`. The 47x gap is fully explained by the Vulkan-initialized build.
 
+Sanity rerun (CPU-only build, clean): latencies 0.33-2.72 s (vs 26-138 s on the poisoned Vulkan-build server). 4/5 answers reasonable. `17*23` is answered `401` again. That is now a model finding, not a board or stack finding.
+
 Artifacts: board `~/opi6plus-armbian/results/armbian-llm-2026-12-10-verify/`. Workstation copy: `/tmp/opencode/opi6plus-results-2026-12-09/armbian-llm-2026-12-10-verify/`.
+
+## Board operations (2026-12-10)
+
+- The board was rebooted to clear a hung `panthor` driver (D-state workers after a Vulkan `DeviceLost` abort).
+- After the reboot the board joined a wrong access point that also broadcasts `net:home-ssid` (BSSID `<ap:rogue-home-net>`, also seen as `net:home-ext-ssid`). It got `<rogue-subnet>` from `<rogue-gw>`.
+- Fix: `bssid_blacklist=<ap:rogue-home-net>` in the wpa network block. Persistent via `/etc/wpa_supplicant/netplan-wlan-usb.conf` plus a systemd drop-in on `netplan-wpa-wlan-usb.service` (the netplan-generated file is replaced at unit start).
+- Netplan bug noted: netplan 1.1.2-7 writes `ssid=P"net:home-ssid"` in the generated wpa config (invalid quoting). The drop-in masks it. Re-check after distro upgrades.
+- SSH key login works for `user@opi6plus`. `~/.ssh/config` on the workstation has a host entry (see `docs/runbooks/armbian-sd-install.md`).
 
 ## Conclusion
 
 - Status: partial pass
-- Confidence: high for install, boot, baseline facts, CPU map, CPU bench, CPU-set comparison, dual-host check, Qwen3-4B soak, and the Vulkan failures. Vendor comparison is still open.
+- Confidence: high for install, boot, baseline facts, CPU map, CPU bench, CPU-set comparison, dual-host check, Qwen3-4B soak, and the Vulkan failures. Vendor comparison is cancelled by owner.
 - Decision: use the CPU path for now. Serve from a **CPU-only build** (`-DGGML_VULKAN=OFF`); the Vulkan build crawls at 0.32 t/s in server mode. For one host, pin to A720 cores (`taskset -c 0,1,6-11`, 8 threads). Do not use all 12 cores for one synchronized llama.cpp job. Keep the Vulkan build only for a later panvk retest. Do not block work on Vulkan.
 - Next action: run the vendor baseline (R5) and fill the vendor column in `docs/research/comparison.md`. Retest Vulkan after a Mesa panvk update. Repeat the dual-host test on a longer run or larger model before production use.

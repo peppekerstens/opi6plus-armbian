@@ -1,7 +1,7 @@
 # R6 - Thermal and power soak
 
 - Date: 2026-11-29
-- Status: planned
+- Status: partial 2026-12-10. 10+5 min soak on Qwen3-4B passed (stable tok/s, peak 64 C, no throttle). 30-60 min run open. See run report Test 5.
 - Uncertainty: U8
 
 ## Question
