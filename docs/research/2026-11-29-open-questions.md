@@ -1,7 +1,7 @@
 # Research report: uncertain items and follow-up plans
 
 - Date: 2026-11-29
-- Status: open
+- Status: resolved 2026-12-10 (U6 cancelled by owner, U8 partial and deferred)
 
 ## Uncertain items
 
@@ -63,3 +63,16 @@
 4. R3 Armbian baseline boot. Run it if R1 finds an artifact.
 5. R4 Armbian GPU/LLM. It is the main decision.
 6. R6 soak. Run it before robot deployment.
+
+## Resolution (2026-12-10)
+
+| ID | Answer | Evidence |
+|---|---|---|
+| U1 | Yes. `cix-acpi` board target publishes OPi6+ images. Selected: `Armbian_26.11.3_Cix-acpi_trixie_current_6.18.65_minimal` | `docs/research/R1-armbian-artifact-confirmation.md` |
+| U2 | Yes. `config/boards/cix-acpi.conf`, family `cix-p1.conf` | `docs/research/R2-build-config-trace.md` |
+| U3 | Boot passes. SSH, NVMe, USB WiFi work. Both Ethernet ports show no carrier (unexplained, low impact). HDMI/audio not tested | `docs/runs/2026-12-09-armbian-baseline.md` |
+| U4 | GPU probe passes (Mali-G720, panvk). Vulkan runtime fails: `DeviceLost`, driver hangs, and it slows CPU serving for large models. Use CPU-only builds | Run report, Tests 2 and 5 |
+| U5 | NPU not usable for LLM. AIPU blacklisted in Armbian. Open driver issues. Out of gate | `docs/research/2026-11-29-npu-llama-path.md` |
+| U6 | Cancelled. Owner stays on Armbian to avoid vendor lock-in | `docs/status.md` decision |
+| U7 | Armbian numbers: Qwen3-0.6B 186/82, Qwen2.5-1.5B 124/37, Qwen3-4B 44/15 t/s (pp512/tg128, A720-only) | Run report, Tests 2-5 |
+| U8 | Partial. 10+5 min soak stable, peak 64 C, no throttle. PSU draw never measured. 30-60 min run deferred | Run report, Test 5 |

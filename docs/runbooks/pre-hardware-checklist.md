@@ -8,9 +8,9 @@ Use this checklist before the Orange Pi 6 Plus arrives.
 - [x] Extract CIX ACPI image names from saved page.
 - [x] Fetch armbian/os CIX ACPI release assets.
 - [x] Trace CIX board/family config in `armbian/build`.
-- [ ] Record exact Armbian image SHA256 files.
-- [ ] Record vendor image exact file, URL, SHA256, release notes.
-- [ ] Select model GGUF file and record SHA256.
+- [x] Record exact Armbian image SHA256 files. (done 2026-12-09: `89285435...7e2a` verified)
+- [x] Record vendor image exact file, URL, SHA256, release notes. (done 2026-12-09; vendor run later cancelled by owner)
+- [x] Select model GGUF file and record SHA256. (done 2026-12-09; Qwen3-4B-Instruct-2507 Q4_K_M downloaded and verified 2026-12-10)
 
 ## Scripts
 
