@@ -59,8 +59,10 @@ Status 2026-12-10: P3.1 partially done (10+5 min soak on Qwen3-4B passed, stable
 
 ## Current next steps (2026-12-10)
 
+Note: steps 1-2 are deferred by the owner (2026-12-10). Start them only on request.
+
 1. Deploy the <proj:alpha> small-brain service on this board: CPU-only `llama-server`, Qwen3-4B-Instruct-2507 Q4_K_M, `taskset -c 0,1,6-11 -t 8`, port 8080.
-2. Run the 30-60 min soak (P3.1) with that exact service pattern, then write `docs/decisions/2026-12-XX-armbian-llm-host.md` (P3.2).
+2. Run the 30-60 min soak (P3.1) with that exact service pattern (`scripts/soak-cpu-sets.sh`), then write `docs/decisions/2026-12-XX-armbian-llm-host.md` (P3.2).
 3. Retest Vulkan only after a Mesa/panvk update. Track, do not fix (parity list below).
 4. Track the netplan `ssid=P"..."` quoting bug (netplan 1.1.2-7). The wpa drop-in masks it.
 5. Qwen3-4B answered `17*23` as `401` twice (CPU-only build, clean board). Watch how this behaves in <proj:alpha> prompts.

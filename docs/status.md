@@ -38,7 +38,7 @@ An earlier note said Armbian had no OPi6+ support. That statement was too strong
 
 - Pre-hardware plan: `docs/plans/2026-11-29-pre-hardware-plan.md`
 - Runbooks: `docs/runbooks/armbian-sd-install.md`, `docs/runbooks/vendor-baseline.md`, `docs/runbooks/armbian-baseline.md`
-- Scripts: `scripts/make-armbian-first-run.sh`, `scripts/collect-baseline.sh`, `scripts/check-gpu-vulkan.sh`, `scripts/install-llama-cpp.sh`, `scripts/bench-llm.sh`, `scripts/soak-llm.sh`
+- Scripts: `scripts/make-armbian-first-run.sh`, `scripts/collect-baseline.sh`, `scripts/check-gpu-vulkan.sh`, `scripts/install-llama-cpp.sh`, `scripts/bench-llm.sh`, `scripts/soak-llm.sh`, `scripts/soak-cpu-sets.sh`, `scripts/sanity-prompts.py`
 - Benchmark set: `bench/prompts.jsonl`
 - Selected Armbian image and checksum: `docs/research/R1-armbian-artifact-confirmation.md`
 - Vendor image facts: `docs/research/evidence/2026-11-29-vendor-image-sources.md`
@@ -67,8 +67,8 @@ An earlier note said Armbian had no OPi6+ support. That statement was too strong
 
 ## Next checks
 
-1. Deploy the <proj:alpha> small-brain service on this board (CPU-only `llama-server`, Qwen3-4B, A720 pin, port 8080). Link the result to `<proj:alpha>`.
-2. Run a long soak (30-60 min) with the production service pattern before the deployment sign-off.
+1. Deferred by owner (2026-12-10): deploy the <proj:alpha> small-brain service on this board (CPU-only `llama-server`, Qwen3-4B, A720 pin, port 8080). Link the result to `<proj:alpha>`.
+2. Deferred by owner (2026-12-10): run a long soak (30-60 min) with the production service pattern before the deployment sign-off. Use `scripts/soak-cpu-sets.sh`.
 3. Retest Vulkan after a Mesa panvk update.
 4. Keep the NPU out of the LLM gate. Revisit only after stable driver and runtime evidence.
 5. Track the netplan `ssid=P"..."` quoting bug upstream (netplan 1.1.2-7).
