@@ -67,7 +67,7 @@ Generated fields:
 - `FR_net_change_defaults=1`
 - `FR_net_ethernet_enabled=1`
 - `FR_net_wifi_enabled=1`
-- `FR_net_wifi_ssid='<SSID>'`
+- `FR_net_wifi_ssid='<home-ssid>'`
 - `FR_net_wifi_key='<PASSWORD>'` (value comes from env/stdin)
 - `FR_general_sshd_regenerate_host_keys=1`
 
@@ -81,13 +81,13 @@ SSH is enabled by default on the minimal image.
 
 ```sh
 # Example LAN scan (adjust subnet):
-nmap -sn <home-subnet>
+nmap -sn <home-subnet>  # subnet ID: docs/references/home-network.md
 ```
 
 ## 5. First SSH login
 
 ```sh
-ssh <user>@<board-ip>
+ssh <user>@<opi6plus-ip>
 ```
 
 On first login, Armbian asks for the default password and then asks to set a new password. Keep the real password out of shell history and out of this repo.
@@ -95,7 +95,7 @@ On first login, Armbian asks for the default password and then asks to set a new
 ## 6. Install the SSH key
 
 ```sh
-ssh-copy-id -i ~/.ssh/id_ed25519.pub <user>@<board-ip>
+ssh-copy-id -i ~/.ssh/id_ed25519.pub <user>@<opi6plus-ip>
 ```
 
 Optional `~/.ssh/config` block on the workstation:
@@ -103,7 +103,7 @@ Optional `~/.ssh/config` block on the workstation:
 ```sshconfig
 Host opi6plus
   HostName <board-ip>
-  User <user>
+  User <user>   # from docs/references/home-network.md
   IdentityFile ~/.ssh/id_ed25519
   IdentitiesOnly yes
 ```
@@ -119,15 +119,15 @@ ssh opi6plus
 Copy scripts to the board and run the baseline:
 
 ```sh
-scp -r scripts bench <user>@<board-ip>:~/opi6plus-armbian/
-ssh <user>@<board-ip> 'cd ~/opi6plus-armbian && bash scripts/collect-baseline.sh --out results/armbian-baseline && bash scripts/check-gpu-vulkan.sh results/armbian-gpu'
-scp -r <user>@<board-ip>:~/opi6plus-armbian/results/armbian-baseline /tmp/opencode/opi6plus-results-$(date +%F)/
-scp -r <user>@<board-ip>:~/opi6plus-armbian/results/armbian-gpu /tmp/opencode/opi6plus-results-$(date +%F)/
+scp -r scripts bench <user>@<opi6plus-ip>:~/opi6plus-armbian/
+ssh <user>@<opi6plus-ip> 'cd ~/opi6plus-armbian && bash scripts/collect-baseline.sh --out results/armbian-baseline && bash scripts/check-gpu-vulkan.sh results/armbian-gpu'
+scp -r <user>@<opi6plus-ip>:~/opi6plus-armbian/results/armbian-baseline /tmp/opencode/opi6plus-results-$(date +%F)/
+scp -r <user>@<opi6plus-ip>:~/opi6plus-armbian/results/armbian-gpu /tmp/opencode/opi6plus-results-$(date +%F)/
 ```
 
 ## Known first-run result (2026-12-09)
 
-- Board reachable as `user@opi6plus`
+- Board reachable as the board user at `host:opi6plus` (IDs in `docs/references/home-network.md`)
 - Hostname: `cix-acpi`
 - OS: `Armbian 26.11.7 trixie`
 - Kernel: `6.18.67-current-cix-p1`

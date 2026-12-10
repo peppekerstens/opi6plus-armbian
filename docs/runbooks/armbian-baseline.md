@@ -23,8 +23,8 @@ Test the Armbian CIX ACPI image on Orange Pi 6 Plus and compare with the vendor 
    ```
 5. Copy results back to the workstation (example):
    ```sh
-   scp -r <user>@<board-ip>:~/opi6plus-armbian/results/armbian-baseline /tmp/opencode/opi6plus-results-$(date +%F)/
-   scp -r <user>@<board-ip>:~/opi6plus-armbian/results/armbian-gpu /tmp/opencode/opi6plus-results-$(date +%F)/
+   scp -r <user>@<opi6plus-ip>:~/opi6plus-armbian/results/armbian-baseline /tmp/opencode/opi6plus-results-$(date +%F)/
+   scp -r <user>@<opi6plus-ip>:~/opi6plus-armbian/results/armbian-gpu /tmp/opencode/opi6plus-results-$(date +%F)/
    ```
 6. If GPU/Vulkan looks viable, build llama.cpp and run the LLM bench (Phase 2.3). Record all commands and output:
    ```sh

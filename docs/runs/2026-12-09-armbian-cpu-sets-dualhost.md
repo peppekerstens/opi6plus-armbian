@@ -1,8 +1,8 @@
 # Run: Armbian CPU-set and dual-host check (Orange Pi 6 Plus)
 
 - Date: 2026-12-09 (artifacts timestamped 2026-12-10 UTC on board)
-- Tester: <user>
-- Board: Orange Pi 6 Plus 16GB (CIX P1 / CD8180 / Sky1), `user@opi6plus`, hostname `cix-acpi`
+- Tester: owner (login via `docs/references/home-network.md`)
+- Board: Orange Pi 6 Plus 16GB (CIX P1 / CD8180 / Sky1), the board user at `host:opi6plus` (IDs in `docs/references/home-network.md`), hostname `cix-acpi`
 - OS: Armbian 26.11.7 trixie, kernel `6.18.67-current-cix-p1`, aarch64
 - Build: llama.cpp `v1.1.1` (`1579b02`), `~/opi6plus-armbian/src/llama.cpp/build/bin/llama-bench`
 - Mode: CPU only (`-ngl 0 -dev none`)

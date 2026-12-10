@@ -30,6 +30,7 @@ Read first:
 - `docs/plans/` - forward plans and decision gates
 - `docs/runs/` - hardware test runs from `TEMPLATE.md`
 - `docs/runbooks/` - step-by-step install and test procedures
+- `docs/references/` - IDs for values that live in other repos. See `docs/references/home-network.md`
 
 ## Non-goals
 

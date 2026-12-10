@@ -18,7 +18,7 @@ Test Armbian on Orange Pi 6 Plus 16GB (CIX P1 / CD8180 / Sky1).
 | Armbian build command is known | High | `./compile.sh build BOARD=cix-acpi BRANCH=current RELEASE=trixie BUILD_MINIMAL=yes`, see R2 |
 | Vendor v1.0.2 images have known SHA256 values | High | `docs/research/evidence/2026-11-29-vendor-image-sources.md` |
 | Model files and llama.cpp tag `v1.1.1` have pinned SHA256 values | High | `docs/research/evidence/2026-11-29-model-candidates.md` |
-| Armbian boots on OPi6+ and the board accepts SSH | High | `docs/runs/2026-12-09-armbian-baseline.md` (`user@opi6plus`, `cix-acpi`) |
+| Armbian boots on OPi6+ and the board accepts SSH | High | `docs/runs/2026-12-09-armbian-baseline.md` (the board user at `host:opi6plus` (IDs in `docs/references/home-network.md`), `cix-acpi`) |
 | Baseline hardware and GPU probes exist | High | `/tmp/opencode/opi6plus-results-2026-12-09` (30 files), summary in run report |
 | CPU topology is A520=CPUs 2-5, A720=CPUs 0,1,6-11; A720 max freq is not uniform | High | `docs/runs/2026-12-09-armbian-cpu-sets-dualhost.md`, `/proc/cpuinfo` + cpufreq |
 | GPU device, render node and Vulkan probe pass | High | `vulkaninfo` reports `Mali-G720 MC10` (panvk), Mesa 26.1.6. `panthor` loaded. See run report. |
@@ -52,7 +52,7 @@ An earlier note said Armbian had no OPi6+ support. That statement was too strong
 - Phase 2.3 (LLM bench): done on 2026-12-09. CPU path usable. Vulkan path blocked by panvk `DeviceLost`. See `docs/runs/2026-12-09-armbian-baseline.md`.
 - Phase 2.4 (CPU core-set + dual-host): done on 2026-12-09. A720-only best for one host. Split A720+A520 near-full combined throughput in short test. See `docs/runs/2026-12-09-armbian-cpu-sets-dualhost.md`.
 - Phase 2.5 (Qwen3-4B verify + short soak): done on 2026-12-10. `pp512 43.65`, `tg128 15.09` t/s. 10+5 min soak stable, peak 64 C, no throttle. Root cause of server slowness found (Vulkan-enabled build). See Test 5 in the run report.
-- Board operations 2026-12-10: reboot after driver hang. Rogue `net:home-ssid` AP excluded via `bssid_blacklist` with a persistent drop-in. See the run report.
+- Board operations 2026-12-10: reboot after driver hang. Rogue the home SSID (`net:home-ssid`) AP excluded via `bssid_blacklist` with a persistent drop-in. See the run report.
 
 ## Decision
 
@@ -67,7 +67,7 @@ An earlier note said Armbian had no OPi6+ support. That statement was too strong
 
 ## Next checks
 
-1. Deferred by owner (2026-12-10): deploy the <proj:alpha> small-brain service on this board (CPU-only `llama-server`, Qwen3-4B, A720 pin, port 8080). Link the result to `<proj:alpha>`.
+1. Deferred by owner (2026-12-10): deploy the `proj:alpha` small-brain service on this board (CPU-only `llama-server`, Qwen3-4B, A720 pin, port 8080). Link the result to ``proj:alpha` hub repo`.
 2. Deferred by owner (2026-12-10): run a long soak (30-60 min) with the production service pattern before the deployment sign-off. Use `scripts/soak-cpu-sets.sh`.
 3. Retest Vulkan after a Mesa panvk update.
 4. Keep the NPU out of the LLM gate. Revisit only after stable driver and runtime evidence.

@@ -66,7 +66,7 @@ Determine whether Armbian is viable for Orange Pi 6 Plus, with special attention
 ### Phase 4 - Decide
 1. Run R6 soak on the best candidate.
 2. Publish decision: Armbian viable, viable with limits, or not viable for LLM.
-3. Feed result into <proj:alpha>/<proj:alpha> as a separate decision.
+3. Feed result into the `proj:alpha` hub /`proj:alpha` hub repo as a separate decision.
 
 ## Definition of done
 

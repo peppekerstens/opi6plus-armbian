@@ -1,7 +1,7 @@
 # Run: Armbian baseline (Orange Pi 6 Plus)
 
 - Date: 2026-12-09
-- Tester: <user>
+- Tester: owner (login via `docs/references/home-network.md`)
 - Board: Orange Pi 6 Plus 16GB (CIX P1 / CD8180 / Sky1)
 - Image/vendor/Armbian: Armbian minimal, Debian trixie, CIX ACPI current
 - Image URL: https://dl.armbian.com/cix-acpi/archive/Armbian_26.11.3_Cix-acpi_trixie_current_6.18.65_minimal.img.xz
@@ -19,10 +19,10 @@
   sync
   sudo partprobe "$DEV"
   ```
-- First-run config: `armbian_first_run.txt` on boot partition with `FR_general_delete_this_file_after_completion=1`, `FR_net_change_defaults=1`, `FR_net_ethernet_enabled=1`, `FR_net_wifi_enabled=1`, `FR_net_wifi_ssid='<SSID>'`, `FR_net_wifi_key='<PASSWORD>'`, `FR_general_sshd_regenerate_host_keys=1`. SSH enabled by default on minimal image.
+- First-run config: `armbian_first_run.txt` on boot partition with `FR_general_delete_this_file_after_completion=1`, `FR_net_change_defaults=1`, `FR_net_ethernet_enabled=1`, `FR_net_wifi_enabled=1`, `FR_net_wifi_ssid='<home-ssid>'`, `FR_net_wifi_key='<PASSWORD>'`, `FR_general_sshd_regenerate_host_keys=1`. SSH enabled by default on minimal image.
 - Helper script: `scripts/make-armbian-first-run.sh` (no secrets stored).
-- SSH key install: `ssh-copy-id -i ~/.ssh/id_ed25519.pub user@opi6plus`
-- Observed access: `user@opi6plus`, hostname `cix-acpi`
+- SSH key install: `ssh-copy-id -i ~/.ssh/id_ed25519.pub board user at host:opi6plus (see `docs/references/home-network.md`)`
+- Observed access: the board user at `host:opi6plus` (IDs in `docs/references/home-network.md`), hostname `cix-acpi`
 
 ## Commands
 
@@ -40,7 +40,7 @@ Artifacts copied to workstation: `/tmp/opencode/opi6plus-results-2026-12-09` (30
 | Boot | pass | Board reachable over SSH after install. |
 | Serial/HDMI console | HDMI pass | HDMI tested by owner. Audio: out of scope (owner). Serial not used. |
 | Ethernet | not started | `enp97s0` and `enp49s0` present, both `NO-CARRIER`. Cause: no cable connected (owner, 2026-12-10). Not a driver gap. Retest when wired. |
-| USB WiFi | pass | `wlan-usb` at `<opi6plus-ip>`. USB devices enumerated. |
+| USB WiFi | pass | `wlan-usb` (ID `dev:wifi-dongle-opi6plus`) at `<opi6plus-ip>`. USB devices enumerated. |
 | NVMe | pass | `nvme0n1` Samsung MZALQ512HBLU-00BL2 476.9G; root on `nvme0n1p2`. |
 | Thermals idle | captured | Thermal zones captured in baseline artifacts. |
 | GPU device | pass | `/dev/dri/renderD128` present; `card0`-`card5` present. |
@@ -53,7 +53,7 @@ Baseline facts:
 - CPU: 12 cores (4x Cortex-A520 @ 1800 MHz, 8x Cortex-A720 with non-uniform max frequency; see CPU map below)
 - RAM: 15 GiB, plus 7.7 GiB zram swap
 - GPU stack at baseline: `panthor` loaded; no `vulkaninfo`/`glxinfo`/`clinfo` binaries
-- Network: USB WiFi `wlan-usb` at `<opi6plus-ip>`
+- Network: USB WiFi `wlan-usb` (ID `dev:wifi-dongle-opi6plus`) at `<opi6plus-ip>`
 - Artifacts (local): `/tmp/opencode/opi6plus-results-2026-12-09/armbian-baseline` and `/tmp/opencode/opi6plus-results-2026-12-09/armbian-gpu`
 
 ## CPU map (verified)
@@ -266,10 +266,10 @@ Artifacts: board `~/opi6plus-armbian/results/armbian-llm-2026-12-10-verify/`. Wo
 ## Board operations (2026-12-10)
 
 - The board was rebooted to clear a hung `panthor` driver (D-state workers after a Vulkan `DeviceLost` abort).
-- After the reboot the board joined a wrong access point that also broadcasts `net:home-ssid` (BSSID `<ap:rogue-home-net>`, also seen as `net:home-ext-ssid`). It got `<rogue-subnet>` from `<rogue-gw>`.
-- Fix: `bssid_blacklist=<ap:rogue-home-net>` in the wpa network block. Persistent via `/etc/wpa_supplicant/netplan-wlan-usb.conf` plus a systemd drop-in on `netplan-wpa-wlan-usb.service` (the netplan-generated file is replaced at unit start).
-- Netplan bug noted: netplan 1.1.2-7 writes `ssid=P"net:home-ssid"` in the generated wpa config (invalid quoting). The drop-in masks it. Re-check after distro upgrades.
-- SSH key login works for `user@opi6plus`. `~/.ssh/config` on the workstation has a host entry (see `docs/runbooks/armbian-sd-install.md`).
+- After the reboot the board joined a wrong access point that also broadcasts the home SSID (ID `net:home-ssid`, BSSID ID `ap:rogue-home-net`), also seen broadcasting `net:home-ext-ssid`). It got a lease on the rogue subnet (ID `net:rogue-subnet`) from the rogue gateway.
+- Fix: `bssid_blacklist` set to the rogue BSSID (ID `ap:rogue-home-net`) in the wpa network block. Persistent via `/etc/wpa_supplicant/netplan-wlan-usb.conf` plus a systemd drop-in on `netplan-wpa-wlan-usb.service` (the netplan-generated file is replaced at unit start).
+- Netplan bug noted: netplan 1.1.2-7 writes `ssid=P"<home-ssid>"` in the generated wpa config (invalid quoting). The drop-in masks it. Re-check after distro upgrades.
+- SSH key login works for the board user at `host:opi6plus` (IDs in `docs/references/home-network.md`). `~/.ssh/config` on the workstation has a host entry (see `docs/runbooks/armbian-sd-install.md`).
 
 ## Conclusion
 
