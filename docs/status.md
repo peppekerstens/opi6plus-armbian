@@ -4,7 +4,7 @@ Date: 2026-12-10
 
 ## Goal
 
-Test Armbian on Orange Pi 6 Plus 16GB (CIX P1 / CD8180 / Sky1).
+Test Armbian on Orange Pi 6 Plus 16GB (CIX P1 / CD8180 / Sky1). Primary purpose: small-brain host for the `proj:alpha` robot. Network IDs: `docs/references/home-network.md`.
 
 ## Current findings
 

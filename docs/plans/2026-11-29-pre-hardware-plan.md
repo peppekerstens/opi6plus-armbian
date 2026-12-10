@@ -1,7 +1,7 @@
 # Pre-hardware plan (AI-guided, human-readable)
 
 - Date: 2026-11-29 (updated 2026-12-09)
-- Goal: prepare everything possible before Orange Pi 6 Plus hardware arrives.
+- Goal: prepare everything possible before Orange Pi 6 Plus hardware arrives. The board is the intended small-brain host for the Alpha robot project.
 - Audience: human operator + AI assistant.
 
 ## How to use this plan

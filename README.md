@@ -1,6 +1,6 @@
 # opi6plus-armbian
 
-Experiments and notes for running Armbian on the Orange Pi 6 Plus (CIX P1 / CD8180 / Sky1).
+Experiments and notes for running Armbian on the Orange Pi 6 Plus (CIX P1 / CD8180 / Sky1). Primary purpose: small-brain host for the Alpha robot project (private hub repo, see `docs/references/home-network.md`).
 
 ## Scope
 

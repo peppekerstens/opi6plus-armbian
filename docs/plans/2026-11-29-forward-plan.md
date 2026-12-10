@@ -5,7 +5,7 @@
 
 ## Goal
 
-Determine whether Armbian is viable for Orange Pi 6 Plus, with special attention to local LLM use.
+Determine whether Armbian is viable for Orange Pi 6 Plus, with special attention to local LLM use. Intended role: small-brain host for the Alpha robot project.
 
 ## Scope
 
