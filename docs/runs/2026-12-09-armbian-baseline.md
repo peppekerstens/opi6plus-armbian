@@ -38,8 +38,8 @@ Artifacts copied to workstation: `/tmp/opencode/opi6plus-results-2026-12-09` (30
 | Check | Result | Notes |
 |---|---|---|
 | Boot | pass | Board reachable over SSH after install. |
-| Serial/HDMI console | not recorded | Headless SSH install. |
-| Ethernet | partial | `enp97s0` and `enp49s0` present, both `NO-CARRIER`. |
+| Serial/HDMI console | HDMI pass | HDMI tested by owner. Audio: out of scope (owner). Serial not used. |
+| Ethernet | not started | `enp97s0` and `enp49s0` present, both `NO-CARRIER`. Cause: no cable connected (owner, 2026-12-10). Not a driver gap. Retest when wired. |
 | USB WiFi | pass | `wlan-usb` at `<opi6plus-ip>`. USB devices enumerated. |
 | NVMe | pass | `nvme0n1` Samsung MZALQ512HBLU-00BL2 476.9G; root on `nvme0n1p2`. |
 | Thermals idle | captured | Thermal zones captured in baseline artifacts. |

@@ -10,7 +10,7 @@
 | Image/version | cancelled | Armbian 26.11.7 trixie, `Armbian_26.11.3_Cix-acpi_trixie_current_6.18.65_minimal` | Armbian column from 2026-12-09 run |
 | Kernel | cancelled | `6.18.67-current-cix-p1` (aarch64) | |
 | Boot reliable | cancelled | pass (SSH reachable) | |
-| Ethernet | cancelled | partial (`enp97s0`, `enp49s0`, both `NO-CARRIER`; WiFi used) | |
+| Ethernet | cancelled | interfaces present, `NO-CARRIER` (no cable connected; not a driver gap) | Retest when wired |
 | NVMe/USB | cancelled | pass (`nvme0n1` 476.9G, root on `nvme0n1p2`; USB enumerated) | |
 | GPU device present | cancelled | pass (`Mali-G720 MC10`, `panthor`, `renderD128`) | |
 | Vulkan works | cancelled | probe pass, runtime fail (`panvk` `DeviceLostError`) | Not conformant, "testing use only" |
