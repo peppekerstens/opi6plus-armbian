@@ -30,3 +30,13 @@ Read first:
 - No Alpha product code.
 - No secrets.
 - No robot control code.
+
+## Armbian functional parity tracking (low priority)
+
+Track these items as status notes only. This work has low priority because of other duties.
+
+- Vulkan runtime stability on Panthor and panvk. Current state: the CPU path works. The Vulkan probe works. `llama.cpp` Vulkan fails at runtime with `vk::DeviceLostError` / DeviceLost.
+- CIX NPU driver, runtime, and userspace path for LLM use. Current state: no proven `llama.cpp` NPU path exists. Armbian CIX config blacklists the AIPU driver by default. Stability and open issues remain. Keep the NPU out of the LLM gate.
+- General driver and board-feature parity on Armbian CIX/Sky1.
+
+Action: track upstream progress (Armbian, Mesa/panvk, CIX kernel/driver/userspace). Maybe contribute later, but only if time allows. No commitment and no schedule.
