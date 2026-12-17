@@ -33,6 +33,7 @@ Source: `/proc/cpuinfo` CPU part + cpufreq `cpuinfo_max_freq`.
 Notes:
 - A520 = logical CPUs 2-5. A720 = logical CPUs 0,1,6-11.
 - A720 `cpuinfo_max_freq` is not uniform. The kernel exposes one cpufreq policy per CPU pair.
+- 2026-12-17 addendum: `cpu_capacity` re-verified on the board. A720: cpu0,1 = 1024; cpu10,11 = 984; cpu6,7 = 905; cpu8,9 = 866. A520 (cpu2-5) = 279. Cores 0,1 are the strongest.
 
 ## Test 3 - CPU core-set comparison
 
